@@ -1,6 +1,4 @@
-# honor50se-lineage-builds
-LineageOS 21 (Android 14) custom builds and device tree for HONOR 50 SE (JLH-AN00).
-# 荣耀 50 SE (JLH-AN00) LineageOS 21 / Android 14 —— release-r24
+# 荣耀 50 SE (JLH-AN00) LineageOS 21 / Android 14-Release
 
 > 个人兴趣作品，非官方。作者非专业开发者，部分功能服务与实现由AI辅助生成，刷机有风险，请先阅读下面的「免责声明」。
 
@@ -34,8 +32,9 @@ Wi‑Fi（含 5GHz 热点，仅测试是否能开启，未测试速度）、蓝�
 4. 首次刷入请清除/格式化 Data，再重启。
 5. 刷入会覆盖 boot，原来的 root 会消失，需要自己重新修补。
 
-## 校验
-SHA256：【填入 .sha256 文件里的值】
+## 仅R24版本校验
+SHA256：558120c62df35cd7d340ecf43ae21b78e71b3d55fc2b0d1a0c6f80ee515be9d3
+
 
 ## 免责声明
 1. 本包是个人业余作品，按现状提供，不附带任何担保。刷机可能导致无法开机、数据丢失、失去保修、部分应用（银行、游戏、支付等）无法使用，风险由你自己承担，作者不对任何损失负责。

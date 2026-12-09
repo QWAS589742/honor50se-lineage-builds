@@ -4,17 +4,25 @@
 
 ## 这是什么
 - 机型：荣耀 50 SE（JLH-AN00，MT6877）
-- 系统：LineageOS 21（Android 14），user 版
+- 系统：LineageOS 21（Android 14），user 版，当前版本 r28
 - 只替换系统层，沿用原厂 Magic UI 6.1.0.175 的内核和驱动（包内含原厂未修补的 vendor、odm、boot、dtbo）。
 - 已内置谷歌服务和常用谷歌应用（Play 商店、Play 服务、谷歌拨号/联系人/信息/键盘/日历/时钟/计算器/相册/文件、WebView 等）。
 - 刷机包同时包含橙狐（OrangeFox）恢复，会写入 recovery_ramdisk_a。
-## 已测试正常（作者的一台手机，sim卡正常工作）
-Wi‑Fi（含 5GHz 热点，仅测试是否能开启，未测试速度）、蓝牙、相机、指纹、120Hz、双击亮屏、VPN、VoLTE 通话、5G 数据（自动模式）、Play 商店下载、闹钟。
+
+## r28 更新内容
+- 新增充电限制：设置里出现「充电控制」，可设置充电上限，到达后停止充电。
+- 5G 通话（VoNR）默认开启，不需要手动设置，恢复出厂后依然有效。
+- 电池使用情况：换用荣耀原厂功耗参数，设置里可以按应用、按系统查看耗电，屏幕使用时间恢复显示（刷机后需要积累几个小时的数据，页面才会出现图表）。
+
+## 已测试正常（作者的一台手机，中国联通 SIM 卡）
+Wi‑Fi（含 5GHz 热点，仅测试是否能开启，未测试速度）、蓝牙、相机、指纹、120Hz、双击亮屏、VPN、VoLTE 通话、5G 数据（自动模式）、5G 通话（VoNR，仅测试联通卡）、充电限制、电池使用情况、Play 商店下载、闹钟。
 
 ## 已知问题
-- 5G 语音（VoNR）未实现，自动模式下通话会回落到 4G，通话正常。
-- 「SIM 状态」里的语音网络类型、5G 频段显示为「未知」，仅显示问题。
+- 其他运营商的 5G 通话（VoNR）未测试。
+- 「SIM 状态」里的语音网络类型、5G 频段显示为「未知」，仅显示问题，不影响使用。
 - 不支持人脸解锁。
+- 部分音乐软件在媒体卡片上的歌词不会滚动。
+- 设置里「电池使用情况」的每小时记录偶有缺失，不影响耗电统计。
 - 为兼容原厂背光驱动，系统里有一个自定义的 SELinux 域被设为宽容模式，这是一个安全上的折中。
 - 未解锁 Bootloader 的手机不能用，也不保证通过 Play 完整性检测。
 - 其他尚未发现的问题，欢迎反馈，但不保证修复。也不保证未来的更新
@@ -32,10 +40,6 @@ Wi‑Fi（含 5GHz 热点，仅测试是否能开启，未测试速度）、蓝�
 4. 首次刷入请清除/格式化 Data，再重启。
 5. 刷入会覆盖 boot，原来的 root 会消失，需要自己重新修补。
 
-## 仅R24版本校验
-SHA256：558120c62df35cd7d340ecf43ae21b78e71b3d55fc2b0d1a0c6f80ee515be9d3
-
-
 ## 免责声明
 1. 本包是个人业余作品，按现状提供，不附带任何担保。刷机可能导致无法开机、数据丢失、失去保修、部分应用（银行、游戏、支付等）无法使用，风险由你自己承担，作者不对任何损失负责。
 2. 本项目与荣耀（HONOR）、谷歌（Google）、LineageOS 项目均无关联、无授权。相关名称和商标归各自所有者。
@@ -46,4 +50,4 @@ SHA256：558120c62df35cd7d340ecf43ae21b78e71b3d55fc2b0d1a0c6f80ee515be9d3
 ---
 
 ## English (short)
-Unofficial hobby build of LineageOS 21 (Android 14, user build) for the HONOR 50 SE (JLH-AN00) only. Reuses stock Magic UI 6.1.0.175 kernel/vendor; includes Google apps and OrangeFox. Requires unlocked bootloader, active slot A, an enlarged system_a, and a custom recovery. Back up your partitions first. Flash at your own risk; provided "as is" without warranty. Not affiliated with HONOR, Google or the LineageOS project; proprietary third-party components remain property of their owners and will be removed upon request. Known issues: no VoNR (falls back to LTE), no face unlock.
+Unofficial hobby build of LineageOS 21 (Android 14, user build, r28) for the HONOR 50 SE (JLH-AN00) only. Reuses stock Magic UI 6.1.0.175 kernel/vendor; includes Google apps and OrangeFox. New in r28: charge limit, VoNR (5G calls) enabled by default (tested on China Unicom only), working per-app battery usage. Requires unlocked bootloader, active slot A, an enlarged system_a, and a custom recovery. Back up your partitions first. Flash at your own risk; provided "as is" without warranty. Not affiliated with HONOR, Google or the LineageOS project; proprietary third-party components remain property of their owners and will be removed upon request. Known issues: no face unlock; "Unknown" shown for voice network type and 5G band (cosmetic).
